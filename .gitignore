@@ -1,0 +1,28 @@
+# Local configuration and credentials
+.env
+.env.*
+*.local
+.aws
+.agents/
+.codex/
+secrets/
+*.pem
+*.key
+*.p12
+credentials.json
+
+# Local tooling and reports
+*.log
+node_modules/
+playwright-report/
+test-results/
+coverage/
+.DS_Store
+
+# Handoff and hosting files
+*.zip
+*.tar*
+*.7z
+*Codex-Prompt.md
+.vercel/
+.netlify/

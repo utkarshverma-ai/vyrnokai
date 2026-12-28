@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#F7F8FA" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>VYRNOK — AI Engineering &amp; Business Automation</title>
+    <meta
+      name="description"
+      content="VYRNOK builds custom AI agents, intelligent workflows and business automation systems for organisations in India and around the world."
+    />
+    <!-- At launch set canonical, og:url and an absolute og:image for assets/share.png. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="VYRNOK — AI Engineering &amp; Business Automation" />
+    <meta
+      property="og:description"
+      content="Explore custom AI agents, voice assistants and connected workflows for businesses in India and around the world."
+    />
+    <meta property="og:site_name" content="VYRNOK" />
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="examples.js"></script>
+    <script defer src="site.js"></script>
+  </head>
+  <body id="top">
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="3" />
+        <path d="m3 6 9 7 9-7" />
+      </symbol>
+      <symbol id="db" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" />
+      </symbol>
+      <symbol id="date" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="3" />
+        <path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4" />
+      </symbol>
+      <symbol id="bell" viewBox="0 0 24 24">
+        <path d="M6 9a6 6 0 1 1 12 0c0 6 3 6 3 8H3c0-2 3-2 3-8ZM10 21h4" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M6 3v18l15-9z" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16m8-16v16" /></symbol>
+      <symbol id="replay-icon" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6" /></symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a href="#top" class="brand"
+          ><img src="assets/logo-light-surface.svg" width="170" height="30" alt="VYRNOK"
+        /></a>
+        <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span></span><span></span>
+        </button>
+        <nav id="nav" aria-label="Main">
+          <a href="#solutions">Explore solutions</a>
+          <a href="#industries">Industries</a>
+          <a href="#process">How it works</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <button class="btn primary" aria-haspopup="dialog" data-plan>
+          Build a project brief <svg><use href="#arrow" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="wrap grid">
+          <div class="intro">
+            <p class="category">AI Engineering &amp; Automation</p>
+            <h1>AI agents that work across your business tools<span>.</span></h1>
+            <p class="lead">
+              We build AI agents that qualify enquiries, update your CRM and book meetings. Your team
+              decides when a person should take over.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#demo"
+                >Try the demo <svg><use href="#arrow" /></svg
+              ></a>
+              <button class="btn secondary" aria-haspopup="dialog" data-plan>
+                Build a project brief
+              </button>
+            </div>
+          </div>
+          <figure class="workflow" aria-label="Simulated business enquiry">
+            <div class="diagram">
+              <svg class="lines" aria-hidden="true" viewBox="0 0 600 420" preserveAspectRatio="none">
+                <path d="M300 64V208" />
+                <path d="M300 208V238Q300 258 280 258H122Q102 258 102 278V350" />
+                <path d="M300 208V350" />
+                <path d="M300 208V238Q300 258 320 258H478Q498 258 498 278V350" />
+              </svg>
+              <div class="node incoming">
+                <i
+                  ><svg><use href="#mail" /></svg
+                ></i>
+                <div><strong>Incoming enquiry</strong><small id="enquiry"></small></div>
+              </div>
+              <div class="node agent">
+                <i class="cipher"></i>
+                <div><strong>AI agent</strong><small></small></div>
+              </div>
+              <div class="outcomes" role="group" aria-label="Inspect a simulated result">
+                <button class="node" aria-controls="demo">
+                  <i
+                    ><svg><use href="#db" /></svg></i
+                  ><strong>CRM updated</strong> <small></small>
+                </button>
+                <button class="node" aria-controls="demo">
+                  <i
+                    ><svg><use href="#date" /></svg></i
+                  ><strong>Meeting booked</strong> <small></small>
+                </button>
+                <button class="node" aria-controls="demo">
+                  <i
+                    ><svg><use href="#bell" /></svg></i
+                  ><strong>Team notified</strong> <small></small>
+                </button>
+              </div>
+            </div>
+            <figcaption>
+              <button id="playback">
+                <svg><use href="#play" /></svg><span>Run example</span>
+              </button>
+              <span id="progress" role="status">Simulation · Select a result</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block wrap grid comparison">
+        <h2>Your business shouldn’t run on repetitive work.</h2>
+        <div>
+          <div class="pair"><span>Today</span><span>With automation</span></div>
+          <div class="pair">
+            <p>Enquiries wait in an inbox.</p>
+            <p>An assistant answers common questions and flags exceptions.</p>
+          </div>
+          <div class="pair">
+            <p>Follow-ups slip through the cracks.</p>
+            <p>Each lead gets an owner and a reminder.</p>
+          </div>
+          <div class="pair">
+            <p>Teams retype data across tools.</p>
+            <p>One approved record updates the connected systems.</p>
+          </div>
+          <div class="pair">
+            <p>Internal approvals stall in chat.</p>
+            <p>The reviewer gets the details and a clear decision to make.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block pale" id="solutions">
+        <div class="wrap">
+          <h2>Systems built around your business.</h2>
+          <div class="grid split">
+            <div id="services" class="choices" role="group" aria-label="Choose a solution"></div>
+            <div class="solution" id="solution" aria-live="polite">
+              <div id="illustration" aria-label="Fictional workflow example" role="group"></div>
+              <p id="description"></p>
+              <button class="link" aria-haspopup="dialog" data-plan id="service-plan">
+                Build a brief for this service <svg><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="demo" class="dark block" aria-labelledby="demo-heading">
+        <div class="wrap">
+          <h2 id="demo-heading" tabindex="-1" aria-describedby="demo-label">
+            See what automation looks like.
+          </h2>
+          <p id="demo-label" class="sub">
+            Simulation with fictional data. Nothing is booked, sent or uploaded.
+          </p>
+          <div class="scenarios" role="group" aria-label="Choose an example">
+            <button aria-pressed="true">Lead qualification</button>
+            <button aria-pressed="false">Customer support</button>
+            <button aria-pressed="false">Document processing</button>
+          </div>
+          <div class="lab" aria-live="polite" aria-atomic="true"></div>
+          <div class="controls">
+            <button id="advance" class="btn primary"></button>
+            <button class="link" id="reset">
+              <svg><use href="#replay-icon" /></svg>Reset
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="industries" class="wrap block">
+        <h2>Built for the way your industry works.</h2>
+        <p class="sub">Examples of workflows we could build for your business.</p>
+        <div class="industries" id="featured-industries"></div>
+        <details id="more-industries">
+          <summary>See more industries</summary>
+          <div class="industries" id="extra-industries"></div>
+        </details>
+      </section>
+      <section class="wrap block grid tools" id="integrations">
+        <div>
+          <h2>Works with the tools you already use.</h2>
+          <p>
+            These are potential connections. During discovery, we check your software’s API access,
+            permissions and plan limits before agreeing on an integration.
+          </p>
+        </div>
+        <dl>
+          <dt>Communication</dt>
+          <dd>WhatsApp Business, Gmail, Slack, Microsoft Teams</dd>
+          <dt>Scheduling</dt>
+          <dd>Google Calendar</dd>
+          <dt>Sales &amp; commerce</dt>
+          <dd>HubSpot, Salesforce, Shopify</dd>
+          <dt>Data &amp; knowledge</dt>
+          <dd>Google Sheets, Notion, Airtable, custom APIs</dd>
+        </dl>
+      </section>
+
+      <section id="process" class="block pale">
+        <div class="wrap">
+          <h2>From business problem to working system.</h2>
+          <ol>
+            <li>
+              <h3>Discover</h3>
+              <p>
+                Walk us through a real task. We map who handles it, what slows them down and which tools
+                they use.
+              </p>
+            </li>
+            <li>
+              <h3>Design</h3>
+              <p>
+                Agree on the steps, the data each tool needs and the decisions a person must approve.
+              </p>
+            </li>
+            <li>
+              <h3>Engineer</h3>
+              <p>
+                Build and connect the system. Test everyday requests and exceptions against outcomes you
+                specify.
+              </p>
+            </li>
+            <li>
+              <h3>Launch and improve</h3>
+              <p>
+                Deploy after your approval. Agree on who monitors the system, handles issues and refines
+                the workflow.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="wrap grid block" id="about">
+        <h2>Engineering intelligence into everyday work.</h2>
+        <div>
+          <p>
+            Founded by Utkarsh, VYRNOK is an independent AI engineering and automation business serving
+            organisations in India and internationally.
+          </p>
+          <p>
+            We start with the work your people do. Together we decide what to automate, where a person
+            should step in and how to fit the system into your existing tools. We document the decisions
+            so your team can understand and maintain what we build.
+          </p>
+        </div>
+      </section>
+
+      <section id="faq" class="wrap grid block">
+        <h2>Frequently asked questions.</h2>
+        <div>
+          <details>
+            <summary>What does VYRNOK build?</summary>
+            <p>
+              We engineer custom AI agents, voice assistants, connected workflows and business software,
+              from enquiry routing to document review.
+            </p>
+          </details>
+          <details>
+            <summary>Which businesses can benefit from automation?</summary>
+            <p>
+              Look for repeated questions, predictable handoffs or frequent copying between systems. A
+              process with clear rules and a named owner makes a good first project.
+            </p>
+          </details>
+          <details>
+            <summary>Can you work with our existing software?</summary>
+            <p>
+              We check available APIs, permissions and data formats with you. When a direct connection is
+              unavailable, we can explore an export or a manual review step.
+            </p>
+          </details>
+          <details>
+            <summary>How long does implementation take?</summary>
+            <p>
+              Timing depends on access to your tools, the number of steps and the testing required. We
+              propose milestones once we understand the workflow.
+            </p>
+          </details>
+          <details>
+            <summary>How is project pricing determined?</summary>
+            <p>
+              We scope each project around the work involved, integrations and operational complexity. We
+              identify third-party costs and support needs separately.
+            </p>
+          </details>
+          <details>
+            <summary>What happens when an AI assistant cannot respond?</summary>
+            <p>
+              We agree on when to ask for clarification, stop or pass the request and relevant context to
+              a person.
+            </p>
+          </details>
+          <details>
+            <summary>How do you approach customer data and privacy?</summary>
+            <p>
+              Before connecting tools, we review the data required, access controls, retention and
+              provider requirements with you. Use fictional or redacted examples during planning.
+            </p>
+          </details>
+          <details>
+            <summary>Can we start with a single workflow?</summary>
+            <p>
+              Yes. Pick one task and define how you’ll judge the result. You can review that first
+              workflow before considering any expansion.
+            </p>
+          </details>
+          <details>
+            <summary>Do you provide ongoing support?</summary>
+            <p>
+              Monitoring, fixes and improvements can be scoped separately. We agree on responsibilities
+              and support terms before launch.
+            </p>
+          </details>
+          <details>
+            <summary>Can you work with international clients?</summary>
+            <p>
+              Yes. During discovery we discuss time zones, languages, regional data requirements and
+              access to your tools.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="dark" id="contact">
+        <div class="wrap grid block">
+          <h2>What would you like to automate?</h2>
+          <div>
+            <p>
+              Every business has a different workflow. We scope each project around your requirements,
+              integrations and operational complexity.
+            </p>
+            <button class="btn primary" aria-haspopup="dialog" data-plan>
+              Build a project brief <svg><use href="#arrow" /></svg>
+            </button>
+            <small>Copy your brief or open an email draft to review and send yourself.</small>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="dark">
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <a href="#top" class="brand"
+              ><img width="170" height="30" alt="VYRNOK" src="assets/logo.svg"
+            /></a>
+            <p>Intelligence. Engineered.</p>
+          </div>
+          <div>
+            <h3>Solutions</h3>
+            <a href="#solutions">Services</a><a href="#demo">Interactive demo</a
+            ><a href="#integrations">Integrations</a>
+          </div>
+          <div>
+            <h3>Industries</h3>
+            <a href="#industries">Explore industries</a><a href="#process">How it works</a>
+          </div>
+          <div>
+            <h3>Company</h3>
+            <a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+          </div>
+        </div>
+        <div class="legal">
+          <span>© <span id="year"></span> VYRNOK</span><a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="title" aria-describedby="privacy">
+      <button class="close" aria-label="Close project planner">×</button>
+      <h2 id="title">Build a project brief</h2>
+      <p id="privacy">
+        Create and review your brief here. You can copy it or open a draft in your email app.
+      </p>
+      <form id="planner" method="dialog" autocomplete="off" novalidate>
+        <label for="industry">Industry</label>
+        <select id="industry" autofocus required>
+          <option value="">Choose an industry</option>
+        </select>
+        <p id="industry-error" role="alert"></p>
+        <label for="service">Service required</label>
+        <select id="service" required>
+          <option value="">Choose a service</option>
+        </select>
+        <p id="service-error" role="alert"></p>
+        <label for="goal">Brief description</label>
+        <textarea
+          id="goal"
+          maxlength="700"
+          rows="4"
+          aria-describedby="limit goal-error"
+          required
+          placeholder="Which task takes time, which tools do you use and when should a person step in?"
+        ></textarea>
+        <p id="limit">Up to 700 characters. Leave out personal and confidential information.</p>
+        <p id="goal-error" role="alert"></p>
+        <button class="btn primary">
+          Create project brief <svg><use href="#arrow" /></svg>
+        </button>
+      </form>
+      <div id="brief" hidden>
+        <label id="brief-title" for="draft">Review or edit your brief</label>
+        <textarea id="draft" aria-describedby="notice" rows="7"></textarea>
+        <div class="actions">
+          <button class="btn primary" id="copy">Copy brief</button>
+          <div id="email-draft"></div>
+          <button class="btn secondary" id="edit">Edit answers</button>
+        </div>
+        <p id="status" role="status"></p>
+        <p class="notice" id="notice">No enquiry has been sent.</p>
+      </div>
+    </dialog>
+  </body>
+</html>
