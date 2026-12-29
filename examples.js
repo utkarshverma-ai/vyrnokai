@@ -15,7 +15,7 @@ const services = {
     description:
       "We connect your tools to route leads, trigger email follow-ups and keep records in sync. Finance teams can use the same approach for invoice approvals and reporting.",
     visual: "route",
-    example: ["Enquiry received by email", "Match account in CRM", "Assign to account owner"],
+    example: ["Order received by email", "Check stock in inventory", "Prepare a dispatch note"],
   },
   "AI voice agents": {
     description:
@@ -54,38 +54,23 @@ const sectors = {
     "Check service areas by postcode, coordinate site visits and follow up on unconfirmed estimates.",
 };
 
-// The diagram and the lab share the same fictional enquiry and three outcomes.
-const enquiry = "“Can we discuss a rollout for 20 users?”";
-const account = "Northline Studio";
-const meeting = { day: "Thursday", start: "2:00", end: "2:30 pm", zone: "IST" };
-const qualification = "Qualified for a discovery call";
-const leadResults = [
-  {
-    preview: account,
-    title: "Sample CRM record",
-    text: account + "\nRollout for 20 users\n" + qualification,
-    action: "View meeting",
-  },
-  {
-    preview: meeting.day.slice(0, 3) + ", " + meeting.start + " pm " + meeting.zone,
-    title: "Sample meeting",
-    text: `Discovery call\n${meeting.day}, ${meeting.start}–${meeting.end} ${meeting.zone}\n${account} and Sales`,
-    action: "View team summary",
-  },
-  {
-    preview: "Sales team",
-    title: "Team summary",
-    text: "“" + account + " wants a 20-user rollout. Prepare a rollout plan for " + meeting.day + ".”",
-    action: "View CRM record",
-  },
+// Each stop pairs the supplied artwork with the fictional workflow text.
+const stages = [
+  [
+    "“Can we discuss a rollout for 20 users?”",
+    "Northline Studio asks about a team plan. The agent checks the request against your sales criteria.",
+  ],
+  [
+    "Northline Studio · 20 users",
+    "The agent adds the enquiry to your CRM, assigns it to Sales and notes that the lead qualifies for a discovery call.",
+  ],
+  [
+    "Discovery call · Thursday, 2:00 pm IST",
+    "The customer selects a time. The agent reserves 30 minutes on the sales calendar and adds the enquiry to the meeting notes.",
+  ],
 ];
 
 const scenarios = [
-  {
-    source: "Incoming enquiry",
-    message: enquiry,
-    results: leadResults,
-  },
   {
     source: "Customer question",
     message: "“How long do I have to return an unopened item?”",

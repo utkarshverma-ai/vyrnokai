@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#F7F8FA" />
+    <meta name="theme-color" content="#F7F5EE" />
     <meta name="robots" content="noindex,nofollow" />
     <title>VYRNOK — AI Engineering &amp; Business Automation</title>
     <meta
       name="description"
       content="VYRNOK builds custom AI agents, intelligent workflows and business automation systems for organisations in India and around the world."
     />
-    <!-- At launch set canonical, og:url and an absolute og:image for assets/share.png. -->
+    <!-- At launch set canonical, og:url and an absolute og:image for the approved Instrument artwork. -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="VYRNOK — AI Engineering &amp; Business Automation" />
     <meta
@@ -18,8 +18,9 @@
       content="Explore custom AI agents, voice assistants and connected workflows for businesses in India and around the world."
     />
     <meta property="og:site_name" content="VYRNOK" />
-    <link rel="icon" href="assets/icon.svg" />
+    <link rel="icon" href="assets/instrument-icon.svg" />
     <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/dial-base.webp" as="image" fetchpriority="high" />
     <link rel="stylesheet" href="style.css" />
     <script defer src="examples.js"></script>
     <script defer src="site.js"></script>
@@ -27,113 +28,71 @@
   <body id="top">
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
-      <symbol id="mail" viewBox="0 0 24 24">
-        <rect x="2" y="4" width="20" height="16" rx="3" />
-        <path d="m3 6 9 7 9-7" />
-      </symbol>
-      <symbol id="db" viewBox="0 0 24 24">
-        <ellipse cx="12" cy="5" rx="8" ry="3" />
-        <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" />
-      </symbol>
-      <symbol id="date" viewBox="0 0 24 24">
-        <rect x="3" y="5" width="18" height="16" rx="3" />
-        <path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4" />
-      </symbol>
-      <symbol id="bell" viewBox="0 0 24 24">
-        <path d="M6 9a6 6 0 1 1 12 0c0 6 3 6 3 8H3c0-2 3-2 3-8ZM10 21h4" />
-      </symbol>
-      <symbol id="play" viewBox="0 0 24 24">
-        <path fill="currentColor" stroke="none" d="M6 3v18l15-9z" />
-      </symbol>
-      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16m8-16v16" /></symbol>
       <symbol id="replay-icon" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6" /></symbol>
     </svg>
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <div class="wrap bar">
-        <a href="#top" class="brand"
-          ><img src="assets/logo-light-surface.svg" width="170" height="30" alt="VYRNOK"
-        /></a>
-        <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <a href="#top" class="brand" aria-label="VYRNOK home"
+        ><img src="assets/instrument-wordmark.svg" width="173" height="31" alt="VYRNOK"
+      /></a>
+      <div class="nav-actions">
+        <a href="#example" class="see">See the workflow <span aria-hidden="true">↓</span></a>
+        <button class="brief-action" aria-haspopup="dialog" data-plan>
+          Build a project brief <span aria-hidden="true">↗</span>
+        </button>
+        <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
           <span></span><span></span>
         </button>
         <nav id="nav" aria-label="Main">
-          <a href="#solutions">Explore solutions</a>
+          <a href="#example">Workflow</a>
+          <a href="#solutions">Services</a>
+          <a href="#examples">More examples</a>
           <a href="#industries">Industries</a>
+          <a href="#integrations">Integrations</a>
           <a href="#process">How it works</a>
           <a href="#about">About</a>
           <a href="#faq">FAQ</a>
         </nav>
-        <button class="btn primary" aria-haspopup="dialog" data-plan>
-          Build a project brief <svg><use href="#arrow" /></svg>
-        </button>
       </div>
     </header>
     <main id="main">
-      <section class="hero">
-        <div class="wrap grid">
-          <div class="intro">
-            <p class="category">AI Engineering &amp; Automation</p>
-            <h1>AI agents that work across your business tools<span>.</span></h1>
-            <p class="lead">
-              We build AI agents that qualify enquiries, update your CRM and book meetings. Your team
-              decides when a person should take over.
-            </p>
-            <div class="actions">
-              <a class="btn primary" href="#demo"
-                >Try the demo <svg><use href="#arrow" /></svg
-              ></a>
-              <button class="btn secondary" aria-haspopup="dialog" data-plan>
-                Build a project brief
-              </button>
+      <section class="hero" aria-labelledby="headline">
+        <div class="intro">
+          <h1 id="headline">Turn enquiries<br />into meetings<span>.</span></h1>
+          <p class="description">
+            We build AI agents that qualify leads, update your CRM and book calls on your calendar. You
+            decide when your team takes over.
+          </p>
+          <button class="start" id="playback" aria-controls="example">
+            <b class="meter" aria-hidden="true"></b><span>Run the demo</span><i aria-hidden="true">▶</i>
+          </button>
+        </div>
+        <figure aria-hidden="true">
+          <img src="assets/dial-base.webp" fetchpriority="high" alt="" />
+          <canvas width="1280" height="1180"></canvas>
+        </figure>
+      </section>
+      <section id="example" aria-label="Example workflow">
+        <div class="inside">
+          <div class="tabs" role="group" aria-label="Inspect a step">
+            <button aria-pressed="true">Enquiry</button><button aria-pressed="false">CRM update</button
+            ><button aria-pressed="false">Meeting</button>
+          </div>
+          <div class="out">
+            <div aria-live="polite" aria-atomic="true">
+              <h2 id="stage-heading">“Can we discuss a rollout for 20 users?”</h2>
+              <p>
+                Northline Studio asks about a team plan. The agent checks the request against your sales
+                criteria.
+              </p>
+            </div>
+            <div class="caption">
+              <small>Example only. Nothing is sent or booked.</small
+              ><button id="transport" hidden aria-controls="example">Pause</button>
             </div>
           </div>
-          <figure class="workflow" aria-label="Simulated business enquiry">
-            <div class="diagram">
-              <svg class="lines" aria-hidden="true" viewBox="0 0 600 420" preserveAspectRatio="none">
-                <path d="M300 64V208" />
-                <path d="M300 208V238Q300 258 280 258H122Q102 258 102 278V350" />
-                <path d="M300 208V350" />
-                <path d="M300 208V238Q300 258 320 258H478Q498 258 498 278V350" />
-              </svg>
-              <div class="node incoming">
-                <i
-                  ><svg><use href="#mail" /></svg
-                ></i>
-                <div><strong>Incoming enquiry</strong><small id="enquiry"></small></div>
-              </div>
-              <div class="node agent">
-                <i class="cipher"></i>
-                <div><strong>AI agent</strong><small></small></div>
-              </div>
-              <div class="outcomes" role="group" aria-label="Inspect a simulated result">
-                <button class="node" aria-controls="demo">
-                  <i
-                    ><svg><use href="#db" /></svg></i
-                  ><strong>CRM updated</strong> <small></small>
-                </button>
-                <button class="node" aria-controls="demo">
-                  <i
-                    ><svg><use href="#date" /></svg></i
-                  ><strong>Meeting booked</strong> <small></small>
-                </button>
-                <button class="node" aria-controls="demo">
-                  <i
-                    ><svg><use href="#bell" /></svg></i
-                  ><strong>Team notified</strong> <small></small>
-                </button>
-              </div>
-            </div>
-            <figcaption>
-              <button id="playback">
-                <svg><use href="#play" /></svg><span>Run example</span>
-              </button>
-              <span id="progress" role="status">Simulation · Select a result</span>
-            </figcaption>
-          </figure>
         </div>
       </section>
-
       <section class="block wrap grid comparison">
         <h2>Your business shouldn’t run on repetitive work.</h2>
         <div>
@@ -157,7 +116,7 @@
         </div>
       </section>
 
-      <section class="block pale" id="solutions">
+      <section class="block" id="solutions">
         <div class="wrap">
           <h2>Systems built around your business.</h2>
           <div class="grid split">
@@ -173,17 +132,14 @@
         </div>
       </section>
 
-      <section id="demo" class="dark block" aria-labelledby="demo-heading">
+      <section id="examples" class="block ink" aria-labelledby="demo-heading">
         <div class="wrap">
-          <h2 id="demo-heading" tabindex="-1" aria-describedby="demo-label">
-            See what automation looks like.
-          </h2>
+          <h2 id="demo-heading" aria-describedby="demo-label">Two more workflows.</h2>
           <p id="demo-label" class="sub">
             Simulation with fictional data. Nothing is booked, sent or uploaded.
           </p>
           <div class="scenarios" role="group" aria-label="Choose an example">
-            <button aria-pressed="true">Lead qualification</button>
-            <button aria-pressed="false">Customer support</button>
+            <button aria-pressed="true">Customer support</button>
             <button aria-pressed="false">Document processing</button>
           </div>
           <div class="lab" aria-live="polite" aria-atomic="true"></div>
@@ -225,7 +181,7 @@
         </dl>
       </section>
 
-      <section id="process" class="block pale">
+      <section id="process" class="block">
         <div class="wrap">
           <h2>From business problem to working system.</h2>
           <ol>
@@ -350,7 +306,7 @@
           </details>
         </div>
       </section>
-      <section class="dark" id="contact">
+      <section class="ink" id="contact">
         <div class="wrap grid block">
           <h2>What would you like to automate?</h2>
           <div>
@@ -366,18 +322,18 @@
         </div>
       </section>
     </main>
-    <footer class="dark">
+    <footer>
       <div class="wrap">
         <div class="foot">
           <div>
             <a href="#top" class="brand"
-              ><img width="170" height="30" alt="VYRNOK" src="assets/logo.svg"
+              ><img width="170" height="30" alt="VYRNOK" src="assets/instrument-wordmark.svg"
             /></a>
             <p>Intelligence. Engineered.</p>
           </div>
           <div>
             <h3>Solutions</h3>
-            <a href="#solutions">Services</a><a href="#demo">Interactive demo</a
+            <a href="#solutions">Services</a><a href="#example">Interactive demo</a
             ><a href="#integrations">Integrations</a>
           </div>
           <div>

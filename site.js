@@ -5,27 +5,11 @@ const all = (selector) => document.querySelectorAll(selector);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const menu = $("#menu");
 const nav = $("#nav");
-const header = $("header");
-const headerCTA = $(".bar [data-plan]");
-
 function showMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
   nav.classList.toggle("open", open);
 }
 
-function arrangeHeader() {
-  showMenu(false);
-  if (matchMedia("(max-width: 620px)").matches) {
-    nav.append(headerCTA);
-  } else if (matchMedia("(max-width: 980px)").matches) {
-    menu.before(headerCTA);
-  } else {
-    nav.after(headerCTA);
-  }
-}
-arrangeHeader();
-matchMedia("(max-width: 620px)").onchange = arrangeHeader;
-matchMedia("(max-width: 980px)").onchange = arrangeHeader;
 menu.onclick = () => showMenu(!nav.classList.contains("open"));
 document.addEventListener("click", (event) => {
   if (!menu.contains(event.target)) showMenu(false);
@@ -39,107 +23,203 @@ document.addEventListener("keydown", (event) => {
     menu.focus();
   }
 });
-function updateHeader() {
-  header.classList.toggle("scrolled", scrollY > 8);
-}
-updateHeader();
-window.addEventListener("scroll", updateHeader, { passive: true });
-$("#year").textContent = new Date().getFullYear();
 
-function reveal(element) {
-  if (!reduced.matches) {
-    element.animate(
-      [
-        { opacity: 0.72, transform: "translateY(7px)" },
-        { opacity: 1, transform: "none" },
-      ],
-      { duration: 240, easing: "ease-out" },
-    );
-  }
-}
-if ("IntersectionObserver" in window && !reduced.matches) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      reveal(entry.target);
-      observer.unobserve(entry.target);
-    }
-  });
-  all("main section h2, ol").forEach((item) => observer.observe(item));
-}
-all("details").forEach(
-  (item) =>
-    (item.ontoggle = () => {
-      if (item.open) reveal(item.querySelector("p"));
-    }),
-);
+$("#year").textContent = new Date().getFullYear();
 
 function press(buttons, selected) {
   buttons.forEach((button) => button.setAttribute("aria-pressed", String(button === selected)));
 }
 
-// Short overview. The complete diagram stays readable until the visitor starts it.
-const playback = $("#playback");
-const nodes = [...all(".node")];
-const lines = all(".lines path");
-const agentNote = $(".agent small");
-agentNote.textContent = qualification;
-$("#enquiry").textContent = enquiry;
-const results = [...all(".outcomes button")];
-results.forEach((button, index) => {
-  button.querySelector("small").textContent = leadResults[index].preview;
-});
-const stages = [
-  "Enquiry received",
-  "Reading request",
-  "Qualifying lead",
-  "Creating CRM record",
-  "Booking meeting",
-  "Notifying team",
-];
-let timer;
-let stage = -1;
+// The housing is a fixed WebP. Draw in the reference's 640 × 590 dial coordinates.
+const dial = $(".hero canvas").getContext("2d");
+const turn = (2 * Math.PI) / 3;
+let position = 0;
+let lastCharge;
+function paintDial(value, charge = 1) {
+  // The button clock continues through the holds. Leave the canvas untouched.
+  if (position === value && charge === lastCharge) return;
+  lastCharge = charge;
+  position = value;
+  dial.setTransform(2, 0, 0, 2, 0, 0);
+  dial.clearRect(0, 0, 640, 590);
+  dial.translate(320, 262);
+  dial.rotate(-0.68);
+  dial.scale(1, 0.79);
+  dial.rotate(-Math.PI / 2 + value * turn);
 
-function control(label, icon) {
-  playback.querySelector("span").textContent = label;
-  playback.querySelector("use").setAttribute("href", "#" + icon);
+  const metal = dial.createConicGradient(0, 0, 0);
+  ["#ef3f09", "#ff8852", "#ff5b1a", "#f4480b", "#c93108"].forEach((color, i) =>
+    metal.addColorStop(i / 4, color),
+  );
+  function arc(radius, width, color) {
+    dial.beginPath();
+    dial.arc(0, 0, radius, 0.045, 0.045 + (turn - 0.085) * charge);
+    dial.lineWidth = width;
+    dial.strokeStyle = color;
+    dial.stroke();
+  }
+  arc(177, 22, metal);
+  arc(188, 1, "#ffb08a");
+  dial.rotate(1.04);
+  dial.fillStyle = "#ff5c21";
+  dial.fillRect(70, -2.5, 94, 5);
+  dial.fillStyle = "#f5f2e9";
+  dial.fillRect(188, -3, 28, 6);
 }
-function advanceWorkflow() {
-  stage++;
-  const active = stage > 1 ? stage - 1 : stage;
-  agentNote.textContent = ["Waiting for enquiry", "Intent: user rollout"][stage] || qualification;
 
-  nodes.forEach((node, index) => {
-    node.classList.toggle("active", index === active);
-    node.classList.toggle("done", index < active);
-    node.classList.toggle("waiting", index > active);
-  });
-  lines.forEach((line, index) => line.classList.toggle("lit", index < active));
-  if (stage === stages.length) {
-    timer = undefined;
-    control("Replay", "replay-icon");
-    $("#progress").textContent = "Simulation complete";
+const stops = [...all(".tabs button")];
+const playback = $("#playback");
+const meter = $(".meter");
+const playbackLabel = playback.querySelector("span");
+const playbackIcon = playback.querySelector("i");
+playbackLabel.dataset.initial = playbackLabel.textContent;
+playbackIcon.dataset.initial = playbackIcon.textContent;
+const transport = $("#transport");
+const result = $(".out [aria-live]");
+
+// Reserve the tallest result at the current font size and width so controls stay put.
+for (const [title, description] of stages.slice(1)) {
+  const sample = document.createElement("div");
+  sample.setAttribute("aria-hidden", "true");
+  sample.append(document.createElement("h2"), document.createElement("p"));
+  sample.firstChild.textContent = title;
+  sample.lastChild.textContent = description;
+  result.after(sample);
+}
+
+let stage = 0;
+function showStage(index) {
+  if (stage === index) return;
+  stage = index;
+  press(stops, stops[index]);
+  $("#stage-heading").textContent = stages[index][0];
+  result.querySelector("p").textContent = stages[index][1];
+}
+
+function setControl(label) {
+  playbackLabel.textContent = label;
+  playbackIcon.textContent = label === "Pause" ? "Ⅱ" : "▶";
+  transport.hidden = label === "Run the demo";
+  transport.textContent = transport.hidden ? "Pause" : label;
+}
+
+const starts = [0, 2200, 4700];
+const sweep = 520;
+const duration = starts[2] + sweep;
+let mode = "idle";
+let frame;
+let elapsed = 0;
+let startedAt;
+let from;
+let target;
+
+function ease(t) {
+  return t * t * (3 - 2 * t);
+}
+
+function drawRun(time) {
+  const index = time >= starts[2] ? 2 : time >= starts[1] ? 1 : 0;
+  const local = time - starts[index];
+  const t = Math.min(1, local / sweep);
+  showStage(index);
+  if (reduced.matches) {
+    paintDial(index);
+    meter.style.transform = "scaleX(0)";
     return;
   }
-  $("#progress").textContent = "Simulation · " + stages[stage];
-  timer = setTimeout(advanceWorkflow, 1450);
-}
-function pauseWorkflow() {
-  clearTimeout(timer);
-  timer = undefined;
-  control("Resume", "play");
-  $("#progress").textContent = "Simulation paused";
-}
-playback.onclick = () => {
-  if (timer !== undefined) return pauseWorkflow();
-  if (stage === stages.length) stage = -1;
-  control("Pause", "pause");
-  if (stage === -1) advanceWorkflow();
-  else {
-    $("#progress").textContent = "Simulation · " + stages[stage];
-    timer = setTimeout(advanceWorkflow, 1450);
+  if (index === 0) {
+    // A brief pull back and fill on Run, then hold still until the CRM turn.
+    const pull = t < 1 ? -0.075 * Math.sin(Math.PI * t) ** 2 : 0;
+    paintDial(pull, 0.2 + 0.8 * ease(Math.min(1, local / 380)));
+  } else {
+    const tail = Math.min(1, Math.max(0, (t - 0.74) / 0.26));
+    const rebound = 0.027 * Math.sin(2 * Math.PI * tail) * (1 - tail);
+    paintDial(index - 1 + ease(t) + rebound);
   }
-};
+  meter.style.transform = "scaleX(" + time / duration + ")";
+}
+
+function tick(now) {
+  const manual = mode === "manual";
+  const end = manual ? sweep : duration;
+  elapsed = Math.min(end, Math.max(0, now - startedAt));
+  if (manual) paintDial(from + (target - from) * ease(elapsed / sweep));
+  else drawRun(elapsed);
+  if (elapsed < end) {
+    frame = requestAnimationFrame(tick);
+  } else {
+    mode = "idle";
+    if (!manual) setControl("Replay");
+  }
+}
+
+function play() {
+  startedAt = performance.now() - elapsed;
+  frame = requestAnimationFrame(tick);
+}
+
+function pause() {
+  // Keep the last painted frame, including the progress line, as the resume point.
+  cancelAnimationFrame(frame);
+  mode = "paused";
+  setControl("Resume");
+}
+
+function togglePlayback() {
+  if (mode === "playing") return pause();
+  cancelAnimationFrame(frame);
+  if (mode !== "paused") {
+    elapsed = 0;
+    drawRun(0);
+  }
+  mode = "playing";
+  setControl("Pause");
+  play();
+  const panel = $("#example");
+  if (panel.getBoundingClientRect().bottom > innerHeight) {
+    panel.scrollIntoView({ block: "end", behavior: reduced.matches ? "instant" : "smooth" });
+  }
+}
+
+playback.onclick = transport.onclick = togglePlayback;
+stops.forEach((button, index) => {
+  button.onclick = () => {
+    cancelAnimationFrame(frame);
+    showStage(index);
+    setControl("Run the demo");
+    meter.style.transform = "scaleX(0)";
+    // Follow the shortest path from the actual needle, including an interrupted turn.
+    from = position;
+    target = index + 3 * Math.round((from - index) / 3);
+    elapsed = 0;
+    if (reduced.matches || from === target) {
+      mode = "idle";
+      paintDial(index);
+    } else {
+      mode = "manual";
+      play();
+    }
+  };
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) return;
+  if (mode === "playing") pause();
+  if (mode === "manual") {
+    cancelAnimationFrame(frame);
+    mode = "idle";
+    paintDial(stage);
+  }
+});
+reduced.addEventListener("change", () => {
+  if (mode === "playing" || mode === "paused") drawRun(elapsed);
+  if (mode === "manual" && reduced.matches) {
+    cancelAnimationFrame(frame);
+    mode = "idle";
+    paintDial(stage);
+  }
+});
+paintDial(0);
 
 // Keep the selectors and the planner options in sync.
 function selector(id, options, field, render) {
@@ -169,7 +249,6 @@ selector("#services", services, "#service", (name, item) => {
   $("#illustration").replaceChildren(example);
   $("#description").textContent = item.description;
   $("#service-plan").dataset.plan = name;
-  reveal(example);
 });
 // The disclosure, direct links and brief share the same industry names.
 const disclosure = $("#more-industries");
@@ -227,27 +306,12 @@ function showResult(index, resultIndex = 0) {
   const frame = frames[index][step];
   frame.inert = false;
   $("#advance").textContent = scenarios[index].results[step].action;
-  reveal(frame);
 }
 choices.forEach((button, index) => (button.onclick = () => showResult(index)));
 $("#advance").onclick = () =>
   showResult(scenarioIndex, (step + 1) % scenarios[scenarioIndex].results.length);
 $("#reset").onclick = () => showResult(scenarioIndex);
 showResult(0);
-
-function openDemo(index) {
-  if (timer !== undefined) pauseWorkflow();
-  showResult(0, index);
-  const heading = $("#demo-heading");
-  heading.focus({ preventScroll: true });
-  if (location.hash !== "#demo") history.pushState(null, "", "#demo");
-  $("#demo").scrollIntoView({ block: "start" });
-}
-$(".hero [href='#demo']").onclick = (event) => {
-  event.preventDefault();
-  openDemo(0);
-};
-results.forEach((button, index) => (button.onclick = () => openDemo(index)));
 
 const dialog = $("dialog");
 const form = $("#planner");
@@ -293,8 +357,8 @@ fields.forEach((input) => {
 all("[data-plan]").forEach(
   (button) =>
     (button.onclick = () => {
-      trigger = nav.contains(button) ? menu : button;
-      if (trigger === menu) menu.focus();
+      if (mode === "playing") pause();
+      trigger = button;
       showMenu(false);
       edit();
       fields.forEach(clearError);
@@ -341,12 +405,14 @@ form.onsubmit = (event) => {
     invalid[0].focus();
     return;
   }
-  setDraft([
-    "VYRNOK project brief",
-    "Industry: " + $("#industry").value,
-    "Service: " + $("#service").value,
-    "Workflow: " + goal.value.trim(),
-  ].join("\n\n"));
+  setDraft(
+    [
+      "VYRNOK project brief",
+      "Industry: " + $("#industry").value,
+      "Service: " + $("#service").value,
+      "Workflow: " + goal.value.trim(),
+    ].join("\n\n"),
+  );
   form.hidden = true;
   brief.hidden = false;
   dialog.setAttribute("aria-labelledby", "brief-title");
